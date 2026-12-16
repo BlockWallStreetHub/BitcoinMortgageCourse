@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bitcoin Mortgage Course | Block Wall Street</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1628'/%3E%3Cpath d='M10 30 32 12l22 18v4H10z' fill='%23d4a935'/%3E%3Crect x='14' y='36' width='36' height='16' rx='2' fill='%23d4a935'/%3E%3Ctext x='32' y='49' font-family='Arial' font-weight='bold' font-size='15' text-anchor='middle' fill='%230a1628'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1628;--navy2:#101f38;--navy3:#162a4a;--gold:#d4a935;--gold2:#f0cd6e;--ink:#e8edf5;--mute:#9fb0c9;--ok:#3ecf8e;--bad:#ff6b6b;--line:#24395f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:'Barlow',system-ui,sans-serif;font-size:18px;line-height:1.65}
+h1,h2,h3{font-family:'Bebas Neue',sans-serif;letter-spacing:.04em;font-weight:400;margin:0 0 .4em;color:var(--gold)}
+h1{font-size:3.2rem;line-height:1}h2{font-size:2.3rem}h3{font-size:1.5rem;color:var(--gold2)}
+a{color:var(--gold2)}
+.mono{font-family:'DM Mono',monospace}
+header.top{position:sticky;top:0;z-index:20;background:rgba(10,22,40,.96);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:10px 20px}
+header.top .brand{font-family:'Bebas Neue';font-size:1.5rem;color:var(--gold);letter-spacing:.08em;white-space:nowrap}
+.bar{flex:1;height:10px;background:var(--navy3);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .4s}
+#pct{font-family:'DM Mono';font-size:.85rem;color:var(--mute);min-width:44px;text-align:right}
+#menuBtn{display:none;background:var(--navy3);color:var(--gold);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-family:'Bebas Neue';font-size:1.1rem;cursor:pointer}
+.layout{display:flex;max-width:1200px;margin:0 auto}
+nav#side{width:290px;flex-shrink:0;padding:20px 14px;position:sticky;top:56px;align-self:flex-start;max-height:calc(100vh - 56px);overflow:auto}
+nav#side button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:1px solid transparent;color:var(--ink);font:600 .95rem 'Barlow';padding:9px 10px;border-radius:8px;cursor:pointer}
+nav#side button:hover{background:var(--navy2)}
+nav#side button.on{background:var(--navy3);border-color:var(--gold);color:var(--gold2)}
+nav#side button .n{font-family:'DM Mono';font-size:.75rem;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex-shrink:0}
+nav#side button.done .n{background:var(--ok);border-color:var(--ok);color:#06251a}
+nav#side button.lock{opacity:.45}
+main{flex:1;min-width:0;padding:28px 24px 80px}
+.card{background:var(--navy2);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:18px 0}
+.hero{background:linear-gradient(135deg,var(--navy3),var(--navy2));border:1px solid var(--gold);border-radius:16px;padding:34px 28px;margin-bottom:20px}
+.hero p{max-width:640px;color:var(--ink)}
+.tag{display:inline-block;font:500 .75rem 'DM Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--navy);background:var(--gold);padding:3px 10px;border-radius:20px;margin-bottom:10px}
+.def{border-left:4px solid var(--gold);background:var(--navy3);padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.def b{color:var(--gold2)}
+.warn{border-left:4px solid var(--bad);background:#2a1620;padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.tip{border-left:4px solid var(--ok);background:#0f2a24;padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.say{font-style:italic;color:var(--mute);border-left:3px solid var(--line);padding-left:14px;margin:14px 0}
+ul,ol{padding-left:22px}li{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--navy3);color:var(--gold2);font-family:'Bebas Neue';font-weight:400;letter-spacing:.05em;font-size:1.1rem}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 58px;background:var(--navy3);border:1px solid var(--line);border-radius:10px;margin:10px 0}
+.steps li:before{content:counter(s);position:absolute;left:14px;top:10px;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font:700 1.1rem 'Barlow'}
+button.btn,.btn{background:var(--gold);color:var(--navy);border:0;border-radius:10px;padding:12px 24px;font:700 1rem 'Barlow';letter-spacing:.04em;cursor:pointer}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:none;color:var(--gold2);border:1px solid var(--gold)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+input[type=text],input[type=email],input[type=number]{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--navy);color:var(--ink);font:1rem 'Barlow'}
+label{display:block;font:500 .8rem 'DM Mono';color:var(--mute);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.08em}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.out{background:var(--navy);border:1px dashed var(--gold);border-radius:10px;padding:12px 14px;margin-top:12px;font-family:'DM Mono';font-size:.95rem}
+.out b{color:var(--gold2)}
+.quiz .q{background:var(--navy3);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.quiz .q p{margin:0 0 10px;font-weight:600}
+.opt{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:9px;margin:6px 0;cursor:pointer;background:var(--navy2)}
+.opt:hover{border-color:var(--gold)}
+.opt input{margin-right:10px;accent-color:var(--gold)}
+.opt.right{border-color:var(--ok);background:#0f2a24}
+.opt.wrong{border-color:var(--bad);background:#2a1620}
+.why{margin-top:8px;font-size:.92rem;color:var(--mute)}
+.score{font-family:'Bebas Neue';font-size:2.4rem;color:var(--gold2)}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+.cert{background:#fffdf5;color:#1a2433;border:10px double var(--gold);border-radius:6px;padding:46px 30px;text-align:center;margin:20px 0;position:relative}
+.cert h1{color:#0a1628;font-size:3.4rem}
+.cert .nm{font-family:'Bebas Neue';font-size:3rem;color:#8a6a10;border-bottom:2px solid #d4a935;display:inline-block;padding:0 24px;margin:8px 0}
+.cert .sm{font-family:'DM Mono';font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#5b6a82}
+.cert .seal{width:90px;height:90px;border-radius:50%;background:radial-gradient(#f0cd6e,#d4a935);margin:18px auto 0;display:grid;place-items:center;font:700 2.2rem 'Barlow';color:#0a1628;border:4px solid #8a6a10}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--mute);font-size:.85rem}
+.sr{display:none}
+@media(max-width:860px){#menuBtn{display:block}nav#side{position:fixed;left:0;top:56px;bottom:0;background:var(--navy);z-index:30;transform:translateX(-105%);transition:.25s;width:290px;border-right:1px solid var(--line)}nav#side.open{transform:none}main{padding:20px 14px 70px}h1{font-size:2.5rem}}
+@media print{body{background:#fff}header.top,nav#side,.nav2,footer,.noprint{display:none!important}.layout{display:block}main{padding:0}.cert{border-color:#d4a935;margin:0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" onclick="document.getElementById('side').classList.toggle('open')">MENU</button>
+  <div class="brand">BLOCK WALL STREET</div>
+  <div class="bar"><i id="barFill"></i></div><div id="pct">0%</div>
+</header>
+
+<div id="gate" style="max-width:560px;margin:50px auto;padding:0 18px">
+  <div class="hero">
+    <span class="tag">Block Wall Street Course</span>
+    <h1>The Bitcoin Mortgage</h1>
+    <p>Learn how a mortgage works, how the same idea is being built on-chain, and how to open a Bitcoin mortgage step by step. Eight lessons, a quiz after each, a final exam, and a certificate of completion.</p>
+  </div>
+  <div class="card">
+    <h3>Start or pick up where you left off</h3>
+    <p style="margin-top:0;color:var(--mute);font-size:.95rem">Your progress and grades are saved under your email address. Use the same email next time to continue.</p>
+    <label for="gName">Your full name (appears on your certificate)</label>
+    <input type="text" id="gName" autocomplete="name">
+    <label for="gEmail">Your email</label>
+    <input type="email" id="gEmail" autocomplete="email">
+    <p id="gErr" style="color:var(--bad);margin:8px 0 0;font-size:.9rem"></p>
+    <p style="margin-top:16px"><button class="btn" onclick="startCourse()">Begin the course</button></p>
+  </div>
+</div>
+
+<div class="layout" id="app" style="display:none">
+  <nav id="side"></nav>
+  <main id="main"></main>
+</div>
+<footer>&copy; Block Wall Street &middot; Education only. This course is not financial, tax, or legal advice. Crypto can lose value and smart contracts can fail.</footer>
+
+<script>
+var W3F_KEY='cbde23f6-f617-4b16-953f-7b0aab0e9f58';
+var COURSE='The Bitcoin Mortgage';
+var PASS=70;
+
+/* ---------- COURSE CONTENT ---------- */
+var S=[];
+
+S.push({t:'What a Mortgage Really Is',tag:'Lesson 1',body:`
+<p>Before we put Bitcoin in the picture, we need to be sure everyone speaks the same language. Almost everything in this course is a regular home mortgage idea wearing new clothes.</p>
+<h3>A mortgage is a loan that lets you own something you could not pay for all at once</h3>
+<p>A bank lends you most of the price of a home. You pay the bank back over many years, plus interest. You get the asset now. You pay for it over time.</p>
+<div class="say">"Look at it backwards and they do not really hand you money. They put you in debt for the balance. They 'gave' you $150,000, but on paper you just owe $150,000."</div>
+<p>That is why a mortgage is really <b>leverage</b>: you control something big while only putting up a small piece of your own money.</p>
+<div class="def"><b>Leverage:</b> using borrowed money so you can control an asset that is much bigger than what you put in yourself.</div>
+<div class="def"><b>Collateral:</b> the thing that backs a loan. If the borrower stops paying, the lender takes the collateral.</div>
+<div class="def"><b>Down payment:</b> the part you pay yourself up front. For homes, the class said the typical range is about 3% to 10%.</div>
+<div class="def"><b>Equity:</b> the difference between what an asset is worth now and what you paid for it (or what you still owe). Example: you lock in a house at $200,000. A few years later it is worth $300,000. Your equity is the $100,000 difference. That is the profit sitting inside the house.</div>
+<h3>"Under-collateralized" is the key word for this whole course</h3>
+<p>Most crypto lending is <b>over-collateralized</b>. You lock up more than you borrow. Lend platforms like Aave and Compound work this way: put in $150, borrow less than that.</p>
+<p>A home mortgage is different. If you put 5% down and get the whole house, you put up <b>less</b> than the value of what you received. The house itself backs the loan. That is <b>under-collateralized</b> lending.</p>
+<table><tr><th></th><th>Over-collateralized</th><th>Under-collateralized</th></tr>
+<tr><td>You lock up</td><td>More than you borrow</td><td>Less than the asset is worth</td></tr>
+<tr><td>Everyday example</td><td>Borrowing on Aave</td><td>A home mortgage with 5% down</td></tr>
+<tr><td>What you get</td><td>Less than the value you locked</td><td>The whole asset</td></tr></table>
+<div class="tip"><b>The question for the rest of the course:</b> can we get a mortgage-style deal on Bitcoin, with no bank, no credit check, and a tiny down payment? One protocol says yes. Lesson 3 introduces it.</div>
+`,quiz:[
+{q:'A bank lends you $150,000 for a home. How does the class say this looks on paper?',c:'You owe the bank $150,000 plus interest',w:['The bank owes you $150,000','You own $150,000 of cash with no strings attached','The bank adds $150,000 to your savings'],e:'The loan is debt. On paper you owe the balance, which is why it works like leverage.'},
+{q:'You lock in a house at $200,000 and later it is worth $300,000. What is your equity?',c:'$100,000',w:['$200,000','$300,000','$500,000'],e:'Equity here is the difference between the new value and the locked-in price: $300,000 minus $200,000.'},
+{q:'Why is a small-down-payment home mortgage called under-collateralized?',c:'You put up less than the value of what you receive, and the asset itself backs the loan',w:['The bank refuses to look at any collateral','You pay no interest on it','The house is always worth less than the loan'],e:'You get the full asset while putting up only a fraction of its value.'},
+{q:'How do major crypto lenders like Aave and Compound normally treat collateral?',c:'Borrowers lock up more collateral than they borrow',w:['Borrowers lock up less collateral than they borrow','No collateral is required at all','Only a credit score is required'],e:'These platforms are over-collateralized, which is exactly the gap an under-collateralized mortgage fills.'}
+]});
+
+S.push({t:'Why Put a Mortgage on Bitcoin?',tag:'Lesson 2',body:`
+<p>Now imagine buying a small amount of Bitcoin with a mortgage-style deal instead of paying the full price. The idea is simple: <b>lock in today's price, then let time do the work.</b></p>
+<h3>The price-lock idea</h3>
+<p>If you get $500 or $5,000 worth of Bitcoin today with a long mortgage, you are locked in at today's price for 5, 10, 15, or even 30 years. If Bitcoin rises, you keep the upside. You still repay the loan in plain dollar terms.</p>
+<h3>The 10x example from class</h3>
+<p>Say Bitcoin goes from $100,000 to $1,000,000. That is 10x. If you mortgaged $5,000 of Bitcoin, that position becomes $50,000. You are still paying off a loan tied to the original $5,000. Your equity is the difference: about <b>$45,000</b> (before you subtract whatever you still owe and any fees).</p>
+<div class="def"><b>Why people call it equity:</b> same idea as the house. The loan stays the size it was. The asset grows. The gap is yours.</div>
+<h3>The real goal: generational wealth</h3>
+<div class="say">"It is not about making money right now. It is about growing generational wealth back. I am locking in Bitcoin for the future upside so the people who come after me can enjoy it."</div>
+<p>That is the lens of this course. A mortgage that lasts decades fits a plan for children and grandchildren better than a quick trade does.</p>
+<h3>Try the numbers yourself</h3>
+<div class="card" id="calcA"></div>
+<div class="warn"><b>Be honest with yourself.</b> The 10x number is an example, not a promise. Bitcoin can also go down. A mortgage still has to be paid, and missing payments can cost you the position. Use money you can afford to lock up.</div>
+`,quiz:[
+{q:'In the class example, $5,000 of Bitcoin rises 10x to $50,000. What is the equity before subtracting any amount still owed?',c:'About $45,000',w:['$5,000','$50,000','$500,000'],e:'The asset grew from $5,000 to $50,000, so the gap is about $45,000.'},
+{q:'What did the teacher say his main focus is in these classes?',c:'Growing generational wealth back',w:['Making fast money on short trades','Avoiding Bitcoin altogether','Borrowing the maximum possible'],e:'The mortgage is framed as a long-term, hand-it-down tool.'},
+{q:'What does "lock in today\'s price" mean in this strategy?',c:'You repay in today\'s price terms even if Bitcoin appreciates later',w:['Your payments rise every time Bitcoin rises','Your loan is cancelled if Bitcoin doubles','The bank keeps all the future gains'],e:'The loan stays tied to the original value, so the growth belongs to the borrower.'},
+{q:'Which statement is the honest caveat to the 10x example?',c:'It is only an example; Bitcoin can also go down',w:['10x is guaranteed within five years','It only works if Bitcoin never moves','Banks insure the upside'],e:'The numbers show what is possible, not what is promised.'}
+]});
+
+S.push({t:'Meet MortgageFi',tag:'Lesson 3',body:`
+<p>MortgageFi is the protocol this class is built around. The class described it as a way to get under-collateralized lending that is <b>trustless</b> and <b>permissionless</b>, which are two big words that simply mean: no one in the middle, and no one needs to approve you.</p>
+<div class="def"><b>Trustless:</b> a smart contract (a program on the blockchain) enforces the rules, so you do not have to trust a person or bank to keep their word.</div>
+<div class="def"><b>Permissionless:</b> anyone with a wallet can use it. No application, no approval.</div>
+<h3>What makes it different</h3>
+<table><tr><th>Feature</th><th>Traditional home mortgage</th><th>MortgageFi (as taught)</th></tr>
+<tr><td>Down payment</td><td>3% to 20%</td><td>About <b>2%</b></td></tr>
+<tr><td>Credit check, income proof, paperwork</td><td>Yes, often for months</td><td>None</td></tr>
+<tr><td>Who can use it</td><td>Approved applicants</td><td>Anyone with a wallet</td></tr>
+<tr><td>Loan length</td><td>15 to 30 years</td><td>2 to 30 years</td></tr>
+<tr><td>You repay in</td><td>Dollars</td><td>Dollar amounts (USD-denominated) in a stablecoin</td></tr>
+<tr><td>Price of the asset</td><td>Appraised</td><td>Locked at the moment you open the mortgage</td></tr>
+<tr><td>If the price drops hard</td><td>Home may lose value, you keep paying</td><td>No liquidation, as long as you keep paying</td></tr></table>
+<h3>The loan is an NFT</h3>
+<p>Each mortgage is represented by a tradable <b>NFT</b> that holds all the loan terms: the amount, the payment schedule, and the interest rate. Forget the cartoon-picture meaning of NFT. Here it is a financial instrument, a digital record of a contract.</p>
+<div class="say">"For anyone who watched The Big Short: Michael Burry created the credit default swap. Nothing like it existed until he created it. That was an instrument. Same with this NFT. It is not art."</div>
+<h3>Where your Bitcoin sits</h3>
+<p>The underlying crypto stays locked in the smart contract until you finish paying or until you default. Default is the only way you lose your capital.</p>
+<h3>Payments, grace period, and default</h3>
+<ul><li>You pay monthly installments in dollar terms.</li>
+<li>You get a <b>15-day grace period</b>. Counting the month, that is about <b>45 days</b> before you fall into default.</li>
+<li>If you pay early, the countdown <b>resets</b>. You can keep it reset by paying often, so you do not need to take 30 years.</li>
+<li>If you miss payments, your position enters default. Any community member can trigger it, and the asset goes back to the mortgage pool.</li></ul>
+<h3>Paying off early</h3>
+<p>You can close the mortgage at any time. The early repayment fee is <b>2% of the outstanding principal</b>, and that fee does not include interest. A live P&amp;L dashboard shows the loan's value, the time left, and your profit or loss.</p>
+<div class="tip">Why Base? In class the larger MortgageFi Bitcoin market was on the <b>Base</b> network, so the demo bridged funds there. Always check the app for what is live today.</div>
+`,quiz:[
+{q:'About how much down payment does MortgageFi ask for, as taught in class?',c:'About 2%',w:['20%','50%','0%'],e:'The 2% is paid in the underlying crypto asset, not in dollars.'},
+{q:'What represents each mortgage in MortgageFi?',c:'A tradable NFT that holds the loan terms',w:['A paper contract mailed to you','A credit report','A bank statement'],e:'The NFT stores the borrowed amount, schedule, and interest rate.'},
+{q:'If payments are missed, about how many days before default (month plus grace)?',c:'About 45 days',w:['About 5 days','About 90 days','About one year'],e:'There is a 15-day grace period on top of the monthly cycle.'},
+{q:'What does paying early do to the default countdown?',c:'It resets the timer',w:['It doubles the interest','It cancels the loan','Nothing at all'],e:'Paying down resets the liquidation/default timer, which is why a 30-year loan does not have to take 30 years.'},
+{q:'What is the early repayment fee?',c:'2% of the outstanding principal, not counting interest',w:['2% of everything in your wallet','20% of the interest','There is never a fee'],e:'The class read it straight from the app: a 2% fee on principal owed.'}
+]});
+
+S.push({t:'The Price Rule: Why the Price Looks Different',tag:'Lesson 4',body:`
+<p>This is the part students ask about most. Why does the Bitcoin price in a MortgageFi mortgage not match the price on a normal exchange?</p>
+<h3>No live price. An average price.</h3>
+<p>MortgageFi does <b>not</b> use a price oracle for its mortgage products. An oracle is a service that feeds live market prices to a smart contract. Instead, the mortgage price is the <b>weighted average of what the vault actually paid</b> when it bought Bitcoin with the stablecoins people deposited.</p>
+<div class="def"><b>Sneaker comparison from class:</b> if you bought Jordans for $300 last month, you do not suddenly call them $150 today because a store has a sale. You value them at what you paid. MortgageFi does the same with its Bitcoin.</div>
+<h3>Why do it on purpose?</h3>
+<p>To stop <b>bad debt</b>. If the mortgage price followed the live market down in a crash, the vault could end up owing more than its collateral is worth. A slower price is a built-in safety brake.</p>
+<h3>What if the internal price falls behind?</h3>
+<p>If the internal price drifts more than <b>2% below</b> the real market, traders can open a mortgage at the cheap internal price and repay it early at the real price. That is nearly risk-free profit for them, and doing it pulls the internal price back toward the market. This is called <b>arbitrage</b>, and here it keeps the system balanced without needing a live feed.</p>
+<h3>Reading the class demo</h3>
+<p>In the demo, $100 of Bitcoin showed as about 140,000 satoshis instead of the 118,000 you would get at the spot price, because the average the vault paid was higher than the market that day. The teacher compared that extra to an option <b>premium</b>:</p>
+<ul><li>The average price works like a <b>strike price</b>: the price you locked.</li>
+<li>You pay a bit extra for convenience and for the long length (a 30-year lock does not exist anywhere else).</li>
+<li>You win when Bitcoin ends up well above the locked price.</li></ul>
+<div class="tip">Side note from class: 30-year options do not exist on normal markets. The CBOE's new futures were described as 10-year. A 30-year price lock is the unusual part.</div>
+<h3>How the average comes down</h3>
+<p>When more people deposit stablecoins, the vault buys more Bitcoin. If those purchases are cheaper than the old average, the average falls. That is dollar-cost averaging. But if the vault bought near a market peak, the average stays high for a while, which can make mortgages less attractive during a long bear market.</p>
+<h3>One exception: the Finance feature</h3>
+<p>The Finance feature (Lesson 6) <b>does</b> use a Chainlink oracle with the current market price. Why? Because you are mortgaging crypto you already own, so the vault has no bad-debt risk.</p>
+<div class="warn">The class also pointed out a small display glitch: the app screen showed a different lock price than the one the loan details later showed. Always read the final confirmation screen and the dashboard before you sign.</div>
+`,quiz:[
+{q:'How does MortgageFi price its mortgages?',c:'A weighted average of what the vault paid for its Bitcoin using deposited stablecoins',w:['A live price feed updated every second','A price voted on every week','Whatever Coinbase shows at that moment'],e:'No oracle is used for the mortgage product.'},
+{q:'Why does the protocol let the price lag the market on purpose?',c:'To prevent bad debt during a crash',w:['To raise fees','Because price feeds are illegal','To hide the price from users'],e:'A live price in a crash could leave the vault with liabilities bigger than its collateral.'},
+{q:'What happens if the internal price drifts more than 2% below the market?',c:'Traders mortgage cheaply and repay early, pulling the price back toward the market',w:['The whole vault shuts down','Everyone is liquidated','The fee goes to 20%'],e:'That arbitrage keeps the system self-correcting.'},
+{q:'What slowly pulls the average price down?',c:'New stablecoin deposits that let the vault buy at lower prices (dollar-cost averaging)',w:['Borrowers paying late','A vote of token holders','The CBOE'],e:'More deposits mean more purchases, which can lower the average.'},
+{q:'Where is a Chainlink oracle used in MortgageFi?',c:'In the Finance feature only',w:['In every mortgage','Nowhere','Only to liquidate borrowers'],e:'Finance mortgages crypto you already own, so live pricing is safe there.'}
+]});
+
+S.push({t:'The Earn Side: Where the Yield Comes From',tag:'Lesson 5',body:`
+<p>Every mortgage needs money behind it. In MortgageFi that money comes from people who put in stablecoins and earn a return. This is the <b>Earn</b> side.</p>
+<div class="def"><b>Liquidity provider (LP):</b> a person who deposits money so others can borrow it, and earns a share of the interest and fees.</div>
+<div class="def"><b>Stablecoin:</b> a crypto token designed to stay worth about one dollar, such as USDC.</div>
+<h3>How the cycle works</h3>
+<ol class="steps"><li>Lenders deposit stablecoins into the Earn vault.</li><li>The vault uses them to buy Bitcoin (or Ethereum) and make mortgages.</li><li>Borrowers pay monthly installments and sometimes early-repayment fees.</li><li>Those payments are the lenders' yield.</li></ol>
+<h3>What is different from most DeFi yield</h3>
+<ul><li>The class described returns of about <b>15% to 20% APR</b>, and in the demo Earn rates ranged roughly 11% to 26% depending on the day. Rates move.</li>
+<li>The yield comes from <b>real borrower payments</b>, not from newly printed reward tokens.</li>
+<li>Lenders keep their money in stablecoins, so they do not face <b>impermanent loss</b> (the loss liquidity providers can suffer in some pools when prices move).</li>
+<li>Yield grows with borrowing demand instead of shrinking as more deposits arrive.</li>
+<li>Defaults can even help: a defaulted asset returns to the pool and can be mortgaged again, earning more fees. It must be priced at its original purchase cost to avoid bad debt.</li></ul>
+<h3>Capacity matters</h3>
+<p>The amount of Bitcoin you can mortgage is limited by what depositors supplied. In the class demo only about half a Bitcoin was available. If you try to open a bigger mortgage, you may have to wait for more deposits.</p>
+<h3>Honest risks, straight from the class</h3>
+<table><tr><th>Risk</th><th>In plain English</th></tr>
+<tr><td>Adverse selection</td><td>There is no credit screening. Some people may borrow with 2% down and simply walk away if prices fall.</td></tr>
+<tr><td>Untested in a long downturn</td><td>The model has not been proven through a long, deep bear market yet.</td></tr>
+<tr><td>High vault price</td><td>If the vault bought Bitcoin near a peak, mortgages can look expensive for a long time.</td></tr>
+<tr><td>Smart contract risk</td><td>Any code can have a bug. Do not put in what you cannot afford to lose.</td></tr>
+<tr><td>Fewer borrowers</td><td>If borrowing demand dries up, lender yield drops.</td></tr></table>
+<div class="tip">The teacher's view: a pullback is a <b>stress test</b>. Good projects are the ones still working when the market is down, not just when everything is going up.</div>
+`,quiz:[
+{q:'Who provides the money that funds the mortgages?',c:'Liquidity providers depositing stablecoins into the Earn vault',w:['The federal government','Credit card companies','A central bank'],e:'Lenders deposit stablecoins, which the vault uses to buy Bitcoin and fund mortgages.'},
+{q:'Where does the yield on the Earn side come from?',c:'Borrower repayments and early-repayment fees',w:['Newly printed reward tokens','Yield farming incentives','Interest paid by the government'],e:'The class stressed that it is real yield, not token subsidies.'},
+{q:'What APR range did the class describe for lenders?',c:'About 15% to 20%',w:['About 0.1%','About 1,000%','A fixed 3%'],e:'It was described as high compared with ordinary savings, and it varies.'},
+{q:'Which of these is a risk named in the lesson?',c:'Adverse selection: with no credit screening, borrowers may walk away from underwater positions',w:['Impermanent loss for stablecoin lenders','FDIC insurance lapsing','A credit bureau reporting you'],e:'Because anyone can borrow, some borrowers may default if price falls.'},
+{q:'What limits how much Bitcoin you can mortgage at one time?',c:'How much depositors have supplied (about half a Bitcoin in the class demo)',w:['Your credit score','The day of the week','Your age'],e:'Capacity depends on Earn deposits.'}
+]});
+
+S.push({t:'The Finance Feature: The 98% Gem',tag:'Lesson 6',body:`
+<p>Everything so far is about <b>opening</b> a mortgage to <b>get</b> Bitcoin. The Finance feature does the opposite: you already own Bitcoin and you want money against it.</p>
+<div class="def"><b>Financing:</b> getting capital from a provider. When you finance, someone gives you capital and you pay it back over time.</div>
+<h3>How Finance works</h3>
+<p>You deposit <b>cbBTC</b> (Coinbase's wrapped Bitcoin) or Ethereum. You receive two things:</p>
+<ol><li>A mortgage on the same amount of crypto, which you pay down monthly.</li><li>A stablecoin Earn position worth <b>98% of the USD value</b> of what you deposited. The protocol keeps 2%, the mirror image of the 2% down payment on the Mortgage side.</li></ol>
+<h3>The "gem" the teacher pointed out</h3>
+<p>Because you hold stablecoins worth nearly the full value, you have a choice in either market:</p>
+<table><tr><th>If the market...</th><th>You can...</th><th>Result</th></tr>
+<tr><td><b>Falls</b> (bear market)</td><td>Stop paying and let the mortgage default, keeping the stablecoins</td><td>You effectively sold at today's price, without selling on an exchange</td></tr>
+<tr><td><b>Rises</b> (bull market)</td><td>Use the stablecoin yield to cover your payments</td><td>You keep full Bitcoin exposure</td></tr></table>
+<div class="say">"You locked in the floor, but the ceiling stays open."</div>
+<div class="warn"><b>Careful with the word 'sold.'</b> The class described a default as selling without a normal sale. Your tax treatment is a question for a tax professional, and protocol rules can change. Read the current terms before acting.</div>
+<h3>Why the numbers can work</h3>
+<p>Example from the class: the loan rate was a fixed <b>18%</b> and the Earn rate was a variable <b>26%</b>. Earn minus loan leaves about <b>8% net</b> in your favor, so the Earn income can pay the loan interest and then some. But the Earn rate is variable. If it drops below your loan rate, the math flips. Try it below.</p>
+<div class="card" id="calcC"></div>
+<h3>Compare to other lenders</h3>
+<p>Most lending platforms let you borrow about <b>75% to 80%</b> of your collateral's value. That ratio is called <b>LTV (loan-to-value)</b>. MortgageFi Finance shows 98%. The tradeoff: it behaves like a mortgage, so you pay monthly and cannot just discharge it.</p>
+<div class="def"><b>LTV:</b> how much you can borrow compared with the value of what you put up. 75% LTV on $100 of collateral means you can borrow $75.</div>
+`,quiz:[
+{q:'When you deposit cbBTC in the Finance feature, what do you receive?',c:'A mortgage on the same crypto amount plus a stablecoin Earn position worth 98% of its USD value',w:['A free gift of 98 new Bitcoin','A credit score','Only a bank statement'],e:'The protocol keeps 2%, the reverse of the 2% down payment.'},
+{q:'What is the bear-market move taught in class?',c:'Stop paying, let the mortgage default, and keep the stablecoins',w:['Add more to the loan','Sell everything on an exchange first','Wait for liquidation'],e:'You keep the stablecoin position, which is close to your Bitcoin\'s value at the time.'},
+{q:'If the loan rate is 18% fixed and the Earn rate is 26% variable, what is the net?',c:'About +8% in your favor, but only while the variable rate stays up',w:['About -8%','About 44%','Exactly 0%'],e:'26 minus 18 is 8. The Earn rate can change, so the net can change too.'},
+{q:'What LTV do most lending platforms offer, compared with the 98% in the Finance feature?',c:'About 75% to 80%',w:['About 10%','About 150%','Exactly 98% everywhere'],e:'Typical lenders cap borrowing lower; the tradeoff is that this one behaves like a mortgage.'},
+{q:'What does "floor locked, ceiling open" mean?',c:'The stablecoin you keep protects the downside while upside exposure stays open',w:['You can never lose money','Bitcoin can never go above the floor','The loan has no end date'],e:'Downside is protected by the stablecoin position, while you keep exposure to price gains.'},
+{q:'Before treating a default as a "sale without selling," what should you do?',c:'Check the current terms and talk to a tax professional',w:['Nothing, it is always tax free','Ask the protocol to guarantee a refund','Post it on social media'],e:'Rules and tax treatment can change and depend on your situation.'}
+]});
+
+S.push({t:'Walkthrough: Open Your First Mortgage',tag:'Lesson 7',body:`
+<p>This lesson follows the live demo from class. The teacher used a <b>Rabby</b> wallet. The steps are the same in other wallets such as MetaMask. Begin tiny. The class demo used a position of about $100.</p>
+<div class="warn"><b>Safety first.</b> Never share your seed phrase. Confirm every address and amount before you sign. Start with an amount you could lose without it hurting. Screens, rates, and capacity change, so use the live app as your source of truth.</div>
+<ol class="steps">
+<li><b>Set up a wallet.</b> Install Rabby or MetaMask and keep your seed phrase offline.</li>
+<li><b>Fund it.</b> Buy ETH or USDC on a centralized exchange such as Coinbase, Uphold, or Crypto.com and send it to your wallet. Note: ETH on one network is not automatically ETH on another, so check which network you are on.</li>
+<li><b>Swap to a stablecoin.</b> In the class, some ETH was swapped to USDC inside the wallet.</li>
+<li><b>Bridge to Base.</b> Use a bridge such as <b>deBridge</b> to move funds from Ethereum to the Base network, because the larger MortgageFi Bitcoin market is on Base. Press Max, confirm, and wait for it to land.</li>
+<li><b>Get the 2% in Bitcoin.</b> The down payment is made in the underlying asset, <b>cbBTC</b>, not dollars. For $100 of Bitcoin you need $2 worth of cbBTC. Swap a little USDC to cbBTC on Uniswap (in the demo: approve, sign the digital signature, then confirm).</li>
+<li><b>Open MortgageFi.</b> Choose <b>Mortgage</b>, enter the amount of Bitcoin you want (in the demo about 118,000 satoshis, around $100), and check the monthly installment and total interest it shows.</li>
+<li><b>Create the loan.</b> Approve the cbBTC, sign, and confirm. Your NFT mortgage is created.</li>
+<li><b>Open the dashboard.</b> Read the loan details: installment, interest, time remaining, the amount to settle, and your P&amp;L. Pay a little each month, or pay a bit and reset the timer.</li>
+</ol>
+<h3>Optional: get the money without paying out of pocket</h3>
+<p>In class the teacher first made an <b>Aave</b> savings position (about $450 of USDC at 3 to 4% yield), then borrowed $100 against it. Net APY stayed positive, which made the loan feel interest-free: the earnings were enough to pay the interest. That borrowed money paid for the 2% and the position. Aave is explained further in the Bitcoin Borrow Bless course.</p>
+<h3>Optional: bringing in Bitcoin from Cash App</h3>
+<p>Use a swap service like <b>Symbiosis</b> to change native Bitcoin into USDC on Base. You will need a refund address. Copy the deposit address it shows, or scan its QR code, and send from Cash App. Double check the address first. You can follow the transaction on a block explorer such as BlockCypher.</p>
+<h3>Check the math: how long does it really take?</h3>
+<p>The class showed this on screen: the app said the installment on a $100 mortgage was about 27 to 28 cents a month. Divide the position by the installment to see the months.</p>
+<div class="card" id="calcB"></div>
+<div class="tip">The app's numbers win. If the app shows something different from this page, trust the app and re-run the math with its numbers.</div>
+`,quiz:[
+{q:'Which network held the larger MortgageFi Bitcoin market in the class demo?',c:'Base',w:['Bitcoin mainnet only','Dogecoin','Solana'],e:'The demo bridged funds from Ethereum to Base.'},
+{q:'In what do you pay the 2% down payment?',c:'The underlying asset (cbBTC), not dollars',w:['Cash through a bank wire','Gift cards','Your credit score'],e:'You put up the Bitcoin asset itself.'},
+{q:'How much down payment does a $100 Bitcoin mortgage need?',c:'About $2 worth of cbBTC',w:['About $20','About $50','$100'],e:'2% of $100 is $2.'},
+{q:'Which tool was used in class to bridge from Ethereum to Base?',c:'deBridge',w:['A paper check','A credit union','A mobile carrier'],e:'deBridge moved the USDC over to Base.'},
+{q:'The app showed about $0.28 per month on a $100 mortgage. About how long would that take to pay?',c:'About 357 months, close to 30 years',w:['About 12 months','About 60 months','About 3 months'],e:'100 divided by 0.28 is about 357 months, which is roughly 29.75 years.'},
+{q:'How do you bring Cash App Bitcoin to Base in the class method?',c:'Swap through Symbiosis into USDC on Base, using a refund address, and confirm the deposit address before sending',w:['Email the Bitcoin to MortgageFi support','Mail a check to the protocol','Send it to any address you find online'],e:'Always verify the address before sending funds.'}
+]});
+
+S.push({t:'Strategies, Risks, and the Family Plan',tag:'Lesson 8',body:`
+<p>Now that you know how to open one, here are the strategies from class, followed by the risks you must keep in view.</p>
+<h3>Strategy 1: DCA with several small mortgages</h3>
+<p>You cannot add to an existing mortgage. Instead, open <b>several small ones</b>. Ten $100 mortgages each have a tiny monthly payment, and you can open them month after month. Each new one takes the vault's price at that moment, which only changes when other people deposit.</p>
+<h3>Strategy 2: Pay installments from borrowed money</h3>
+<p>If you set up an Aave savings position and borrow from it, you can cover your monthly installments with that borrowed money instead of coming out of pocket. The class point: Aave has <b>no set repayment deadline</b>, so you can take your time repaying that side. This worked in the demo because the borrowed USDC earned enough to offset the interest. Rates can change, so keep an eye on your health.</p>
+<h3>Strategy 3: The finance loop (use with care)</h3>
+<ol class="steps"><li>Mortgage or deposit Bitcoin.</li><li>Use Finance to receive the 98% in stablecoins.</li><li>Swap the stablecoins for more cbBTC.</li><li>Deposit that cbBTC and finance again.</li></ol>
+<p>In the class example, one Bitcoin became about 1.8, then about 2.7. Mortgage capacity for new Bitcoin is limited by what depositors supplied, but Finance on your own Bitcoin is not limited that way.</p>
+<div class="warn"><b>Do not get trigger-happy.</b> Every loop adds another monthly payment. Ten loops means ten sets of payments, bigger in total. It is still a loan.</div>
+<h3>Strategy 4: The family or group mortgage</h3>
+<p>A family, church group, or study class can pool toward one position, such as the half Bitcoin the vault had available. The class called it group economics. Make sure every person understands the payments, who owns what, and what happens if someone stops paying. Put agreements in writing.</p>
+<h3>Strategy 5: Pay it off when it wins</h3>
+<p>Say a $100 position becomes $1,000. You pay what you still owe plus the 2% early-repayment fee (and any accrued interest). Everything above that is yours. The class example: after a couple of years you might pay about $120 total for a position worth far more. Or keep paying monthly and let it run.</p>
+<h3>Risk checklist</h3>
+<table><tr><th>Risk</th><th>What to do</th></tr>
+<tr><td>Missing payments</td><td>Put payment dates on your calendar. Pay early to reset the timer.</td></tr>
+<tr><td>Default</td><td>You lose the locked asset and the payments already made.</td></tr>
+<tr><td>Too many loops</td><td>Cap the number of loans you can afford each month.</td></tr>
+<tr><td>Variable rates</td><td>The Earn rate is not fixed. Re-check the math often.</td></tr>
+<tr><td>Smart contract risk</td><td>Start small. Code can fail.</td></tr>
+<tr><td>Untested model</td><td>It has not proven itself through a long bear market.</td></tr>
+<tr><td>Taxes and legal</td><td>Talk to a qualified professional about your situation.</td></tr></table>
+<div class="say">"Think about having your children open these. You never know what can happen. A country buys a huge amount of Bitcoin and the price goes somewhere nobody expected. You never know. The positive side, and also the bad things can happen too."</div>
+<p>That is the heart of the course: <b>small, patient, informed.</b></p>
+`,quiz:[
+{q:'How do you DCA into Bitcoin mortgages?',c:'Open several small mortgages over time',w:['Add money to one existing mortgage every week','Ask the vault to adjust your price','You cannot invest over time at all'],e:'You cannot top up an existing mortgage, so you open more small ones.'},
+{q:'Why should you be careful with the finance loop?',c:'Each loop adds more monthly payments',w:['It deletes your wallet','It is against the law everywhere','It lowers the price of Bitcoin'],e:'More loops mean more loans to pay.'},
+{q:'What is the point about Aave in the second strategy?',c:'Aave has no set repayment deadline, so borrowed money can cover installments while you repay that side over time',w:['Aave pays you to borrow with no limits ever','Aave must be repaid in 24 hours','Aave only works with checks'],e:'But rates can change, so monitor it.'},
+{q:'What happens if you default on a mortgage?',c:'You lose the locked asset and the payments already made',w:['Nothing at all','The protocol pays you a bonus','The vault gives you a free Bitcoin'],e:'Default is the only way you lose your capital.'},
+{q:'When you pay a winning position off early, what do you pay?',c:'What you still owe, accrued interest, and the 2% early-repayment fee',w:['Double the original amount','Nothing, it is free','Only the 2% down payment again'],e:'Everything above that stays with you.'},
+{q:'What is the best-fit description of the family or group mortgage idea?',c:'A group pools toward one position and agrees in writing who pays and who owns what',w:['A mortgage that never has to be repaid','A bank guarantee for everyone','A tax shelter the government approves automatically'],e:'The class suggested group economics, which needs clear written agreements.'}
+]});
+
+/* ---------- FINAL EXAM ---------- */
+var FINAL=[
+{q:'A home mortgage with a small down payment is called under-collateralized because...',c:'You put up less than the asset\'s value and the asset backs the loan',w:['The bank holds no collateral','The house is cheaper than the loan','You pay no interest'],e:'Lesson 1.'},
+{q:'Your equity is...',c:'The gap between the asset\'s current value and the price you locked in (before what you still owe)',w:['Your monthly payment','The bank\'s profit','Your credit score'],e:'Lesson 1.'},
+{q:'A $2,000 Bitcoin position rises 10x. What is the gain before subtracting any amount still owed?',c:'$18,000',w:['$2,000','$20,000','$200,000'],e:'$2,000 becomes $20,000, so the gain is $18,000.'},
+{q:'How much do you need to put down to mortgage $500 worth of Bitcoin at 2%?',c:'$10',w:['$1','$25','$100'],e:'2% of $500 is $10.'},
+{q:'What is the main reason MortgageFi lets its price lag the market?',c:'To prevent bad debt',w:['To confuse users','To raise fees','Because Base requires it'],e:'Lesson 4.'},
+{q:'The price you lock in a mortgage is most like...',c:'An option strike price, paid for with a small premium',w:['A gift card','A stock dividend','A random number'],e:'Lesson 4.'},
+{q:'Which of these ends a default timer countdown early?',c:'Making a payment, which resets the timer',w:['Doing nothing','Closing your browser','Changing your wallet colors'],e:'Lesson 3.'},
+{q:'What source does the Earn yield rely on?',c:'Borrower repayments and early-repayment fees',w:['Printing new tokens','Government grants','Donations'],e:'Lesson 5.'},
+{q:'In the Finance example, loan rate 18% and Earn rate 26%. If the Earn rate fell to 12%, what would net be?',c:'About -6% (you lose 6% a year)',w:['About +6%','About +30%','Exactly 0%'],e:'12 minus 18 is -6. Variable rates are a real risk.'},
+{q:'Where is a live Chainlink price used?',c:'In the Finance feature only',w:['In every mortgage','Never','Only when you default'],e:'Lesson 4 and 6.'},
+{q:'You can mortgage only as much Bitcoin as...',c:'Depositors have supplied to the Earn vault',w:['Your age allows','The Federal Reserve approves','You have friends'],e:'Lesson 5.'},
+{q:'What is the best safe-start habit for a first mortgage?',c:'Start with a small amount, confirm every address, and read the dashboard before signing',w:['Max it out immediately','Skip reading prompts','Share your seed phrase with support'],e:'Lessons 7 and 8.'}
+];
+
+/* ---------- STATE ---------- */
+var P=null, cur='intro', quizState={};
+function key(){return 'bws_bmc::'+P.email}
+function save(){try{localStorage.setItem(key(),JSON.stringify(P))}catch(e){}}
+function load(email){try{return JSON.parse(localStorage.getItem('bws_bmc::'+email))}catch(e){return null}}
+function startCourse(){
+  var n=document.getElementById('gName').value.trim(),e=document.getElementById('gEmail').value.trim().toLowerCase();
+  if(n.length<2){return err('Please enter your full name.')}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){return err('Please enter a valid email address.')}
+  var s=load(e);
+  P=s||{email:e,name:n,sec:{},final:null,sent:null,started:Date.now()};
+  P.name=n;save();
+  document.getElementById('gate').style.display='none';
+  document.getElementById('app').style.display='flex';
+  buildNav();go(P.last||'intro');
+}
+function err(m){document.getElementById('gErr').textContent=m}
+function grade(p){return p>=93?'A':p>=90?'A-':p>=87?'B+':p>=83?'B':p>=80?'B-':p>=77?'C+':p>=73?'C':p>=70?'C-':p>=60?'D':'F'}
+function secDone(){return S.every(function(_,i){return P.sec[i]!=null})}
+function avgSec(){var a=Object.keys(P.sec).map(function(k){return P.sec[k]});return a.length?a.reduce(function(x,y){return x+y},0)/a.length:0}
+function overall(){return Math.round(0.5*avgSec()+0.5*(P.final||0))}
+function certReady(){return secDone()&&P.final!=null&&P.final>=PASS}
+function progress(){var t=S.length+1,d=Object.keys(P.sec).length+(P.final!=null&&P.final>=PASS?1:0);var p=Math.round(d/t*100);document.getElementById('barFill').style.width=p+'%';document.getElementById('pct').textContent=p+'%'}
+
+function buildNav(){
+  var h='<button data-k="intro" onclick="go(\'intro\')"><span class="n">&#9654;</span>Start here</button>';
+  S.forEach(function(s,i){h+='<button data-k="'+i+'" onclick="go('+i+')" class="'+(P.sec[i]!=null?'done':'')+'"><span class="n">'+(i+1)+'</span>'+s.t+'</button>'});
+  h+='<button data-k="final" onclick="go(\'final\')" class="'+(P.final!=null&&P.final>=PASS?'done':'')+(secDone()?'':' lock')+'"><span class="n">&#9733;</span>Final Exam</button>';
+  h+='<button data-k="cert" onclick="go(\'cert\')" class="'+(certReady()?'done':'lock')+'"><span class="n">&#9873;</span>Certificate</button>';
+  document.getElementById('side').innerHTML=h;progress();
+}
+function mark(){[].forEach.call(document.querySelectorAll('#side button'),function(b){b.classList.toggle('on',b.dataset.k==String(cur))});document.getElementById('side').classList.remove('open')}
+
+function go(k){
+  if(k==='final'&&!secDone()){alert('Finish all eight lesson quizzes first. Your final exam unlocks after that.');return}
+  if(k==='cert'&&!certReady()){alert('Your certificate unlocks after you finish every lesson quiz and score at least '+PASS+'% on the final exam.');return}
+  cur=k;P.last=k;save();
+  var m=document.getElementById('main');
+  if(k==='intro')m.innerHTML=intro();
+  else if(k==='final')m.innerHTML=finalPage();
+  else if(k==='cert')m.innerHTML=certPage();
+  else m.innerHTML=lesson(k);
+  buildNav();mark();window.scrollTo(0,0);
+  if(k===1)calcA();if(k===5)calcC();if(k===6)calcB();
+  if(typeof k==='number'&&P.sec[k]!=null)showPrev('s'+k,k);
+  if(k==='final'&&P.final!=null)document.getElementById('res-fin').innerHTML='Your saved grade: <span class="score">'+P.final+'% ('+grade(P.final)+')</span> Submit again to replace it.';
+}
+
+function intro(){
+  return '<div class="hero"><span class="tag">Block Wall Street Course</span><h1>The Bitcoin Mortgage</h1><p>Welcome, '+esc(P.name)+'. This course turns a real class on opening a Bitcoin mortgage into eight clear lessons. You will learn what a mortgage really is, how an on-chain version works, how to open one, and how to think about the risks.</p></div>'+
+  '<div class="card"><h3>How it works</h3><ul><li>Eight lessons, each followed by a short quiz.</li><li>Answer every question, then press Submit to see your grade and why each answer is right.</li><li>A final exam unlocks after all eight quizzes. You need '+PASS+'% to pass.</li><li>Your overall grade is half your lesson quiz average and half your final exam.</li><li>Pass and you earn a printable certificate of completion. Your grades are emailed to Block Wall Street.</li><li>Your progress is saved under <b>'+esc(P.email)+'</b>.</li></ul></div>'+
+  '<div class="card"><h3>What you will learn</h3><ol>'+S.map(function(s){return '<li>'+s.t+'</li>'}).join('')+'</ol></div>'+
+  '<div class="warn"><b>Important.</b> This is education, not financial, tax, or legal advice. Details such as rates, fees, capacity, and screens change, and the numbers in this course come from a live Block Wall Street class. Always check the live app. Never put in money you cannot afford to lose.</div>'+
+  '<div class="nav2"><span></span><button class="btn" onclick="go(0)">Start Lesson 1</button></div>';
+}
+
+function lesson(i){
+  var s=S[i];
+  return '<span class="tag">'+s.tag+' of 8</span><h2>'+s.t+'</h2>'+s.body+
+  '<div class="card quiz" id="quizBox"><h3>Lesson '+(i+1)+' Quiz</h3><p style="color:var(--mute);margin-top:0">Answer every question, then submit.</p>'+quizHtml('s'+i,s.quiz)+'<p><button class="btn" onclick="submitQuiz(\'s'+i+'\','+i+')">Submit quiz</button> <span id="res-s'+i+'"></span></p></div>'+
+  '<div class="nav2"><button class="btn ghost" onclick="go('+(i===0?"'intro'":i-1)+')">&larr; Back</button>'+
+  '<button class="btn" onclick="go('+(i===S.length-1?"'final'":i+1)+')">'+(i===S.length-1?'Go to Final Exam':'Next lesson')+' &rarr;</button></div>';
+}
+
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function quizHtml(id,qs){
+  quizState[id]=qs.map(function(q){return {o:shuffle([q.c].concat(q.w))}});
+  return qs.map(function(q,n){
+    return '<div class="q" id="'+id+'q'+n+'"><p>'+(n+1)+'. '+q.q+'</p>'+quizState[id][n].o.map(function(o,k){
+      return '<label class="opt"><input type="radio" name="'+id+'_'+n+'" value="'+k+'"> '+esc(o)+'</label>'}).join('')+'<div class="why" style="display:none"></div></div>'}).join('');
+}
+function scoreQuiz(id,qs){
+  var right=0,miss=0;
+  qs.forEach(function(q,n){
+    var sel=document.querySelector('input[name="'+id+'_'+n+'"]:checked');
+    if(!sel){miss++;return}
+    var pick=quizState[id][n].o[+sel.value];
+    var opts=document.querySelectorAll('#'+id+'q'+n+' .opt');
+    quizState[id][n].o.forEach(function(o,k){
+      if(o===q.c)opts[k].classList.add('right');
+      else if(k===+sel.value)opts[k].classList.add('wrong');
+    });
+    var w=document.querySelector('#'+id+'q'+n+' .why');w.style.display='block';w.textContent=(pick===q.c?'Correct. ':'Not quite. ')+q.e;
+    if(pick===q.c)right++;
+  });
+  return {right:right,miss:miss};
+}
+function submitQuiz(id,i){
+  var qs=S[i].quiz,r0=document.querySelectorAll('#quizBox input').length;
+  var miss=0;qs.forEach(function(q,n){if(!document.querySelector('input[name="'+id+'_'+n+'"]:checked'))miss++});
+  if(miss){document.getElementById('res-'+id).innerHTML='<span style="color:var(--bad)">Answer all '+qs.length+' questions first ('+miss+' left).</span>';return}
+  var r=scoreQuiz(id,qs),p=Math.round(r.right/qs.length*100);
+  P.sec[i]=p;save();buildNav();
+  document.getElementById('res-'+id).innerHTML='<span class="score">'+p+'% ('+grade(p)+')</span> &nbsp;'+r.right+' of '+qs.length+' right.'+(p<PASS?' Re-read the lesson and try again for a new grade.':' Nice work.')+' <button class="btn ghost" onclick="go('+i+')">Retake</button>';
+  [].forEach.call(document.querySelectorAll('#quizBox input'),function(x){x.disabled=true});
+}
+function showPrev(id,i){
+  var el=document.getElementById('res-'+id);if(el&&P.sec[i]!=null)el.innerHTML='Your saved grade: <span class="score">'+P.sec[i]+'% ('+grade(P.sec[i])+')</span> &nbsp;Submit again to replace it.';
+}
+
+function finalPage(){
+  return '<span class="tag">Final Exam</span><h2>The Final Exam</h2><p>Twelve questions covering all eight lessons. You need '+PASS+'% to pass and earn your certificate.</p>'+
+  '<div class="card quiz" id="quizBox">'+quizHtml('fin',FINAL)+'<p><button class="btn" onclick="submitFinal()">Submit final exam</button> <span id="res-fin"></span></p></div>'+
+  '<div class="nav2"><button class="btn ghost" onclick="go(7)">&larr; Back</button><span></span></div>';
+}
+function submitFinal(){
+  var miss=0;FINAL.forEach(function(q,n){if(!document.querySelector('input[name="fin_'+n+'"]:checked'))miss++});
+  if(miss){document.getElementById('res-fin').innerHTML='<span style="color:var(--bad)">Answer all '+FINAL.length+' questions first ('+miss+' left).</span>';return}
+  var r=scoreQuiz('fin',FINAL),p=Math.round(r.right/FINAL.length*100);
+  P.final=p;save();buildNav();
+  var msg='<span class="score">'+p+'% ('+grade(p)+')</span> &nbsp;'+r.right+' of '+FINAL.length+' right. ';
+  if(p>=PASS){msg+='You passed! <button class="btn" onclick="go(\'cert\')">Get my certificate</button>';sendReport()}
+  else msg+='You need '+PASS+'% to pass. Review the lessons and <button class="btn ghost" onclick="go(\'final\')">retake the exam</button>.';
+  document.getElementById('res-fin').innerHTML=msg;
+  [].forEach.call(document.querySelectorAll('#quizBox input'),function(x){x.disabled=true});
+}
+
+function reportText(){
+  var L=['Course: '+COURSE,'Student: '+P.name,'Email: '+P.email,'Completed: '+new Date().toLocaleString(),'','SECTION GRADES'];
+  S.forEach(function(s,i){var v=P.sec[i];L.push('Lesson '+(i+1)+' - '+s.t+': '+(v==null?'not taken':v+'% ('+grade(v)+')'))});
+  L.push('','Final exam: '+(P.final==null?'not taken':P.final+'% ('+grade(P.final)+')'));
+  L.push('Lesson quiz average: '+Math.round(avgSec())+'%');
+  L.push('OVERALL COURSE GRADE: '+overall()+'% ('+grade(overall())+')');
+  L.push('Certificate: '+(certReady()?'EARNED':'not yet'));
+  return L.join('\n');
+}
+function sendReport(){
+  if(!certReady())return;
+  var snap=reportText();
+  if(P.sentSnap===snap)return;
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+    body:JSON.stringify({access_key:W3F_KEY,subject:'Course report: '+COURSE+' - '+P.name+' - '+overall()+'% ('+grade(overall())+')',from_name:'Block Wall Street Courses',name:P.name,email:P.email,message:snap})})
+  .then(function(r){return r.json()}).then(function(j){if(j&&j.success){P.sent=Date.now();P.sentSnap=snap;save();var n=document.getElementById('sentNote');if(n)n.textContent='Your grade report was emailed to Block Wall Street.'}})
+  .catch(function(){});
+}
+
+function certPage(){
+  var d=new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
+  setTimeout(sendReport,300);
+  return '<div class="noprint"><span class="tag">Congratulations</span><h2>Your Certificate</h2><p>Overall grade: <span class="score">'+overall()+'% ('+grade(overall())+')</span></p></div>'+
+  '<div class="cert"><div class="sm">Block Wall Street</div><div class="sm" style="margin-top:6px">Certificate of Completion</div>'+
+  '<p style="margin:26px 0 0">This certifies that</p><div class="nm">'+esc(P.name)+'</div>'+
+  '<p style="margin:10px 0 0">has successfully completed the course</p><h1 style="margin-top:6px">'+COURSE+'</h1>'+
+  '<p>with an overall grade of <b>'+overall()+'% ('+grade(overall())+')</b></p><div class="sm">'+d+'</div><div class="seal">&#8383;</div></div>'+
+  '<p class="noprint" id="sentNote" style="color:var(--ok)">'+(P.sent?'Your grade report was emailed to Block Wall Street.':'Sending your grade report to Block Wall Street...')+'</p>'+
+  '<div class="nav2 noprint"><button class="btn" onclick="window.print()">Print or save as PDF</button><button class="btn ghost" onclick="go(\'intro\')">Back to start</button></div>';
+}
+
+/* ---------- CALCULATORS ---------- */
+function money(n){return '$'+Number(n).toLocaleString(undefined,{maximumFractionDigits:2})}
+function calcA(){
+  document.getElementById('calcA').innerHTML='<h3>Down payment and upside</h3><div class="calc"><div><label>Position size ($)</label><input type="number" id="a1" value="5000" min="1"></div><div><label>Down payment (%)</label><input type="number" id="a2" value="2" min="0.1" step="0.1"></div><div><label>Price multiple (x)</label><input type="number" id="a3" value="10" min="0.1" step="0.1"></div></div><div class="out" id="aOut"></div>';
+  ['a1','a2','a3'].forEach(function(id){document.getElementById(id).oninput=runA});runA();
+}
+function runA(){
+  var p=+a1.value||0,d=+a2.value||0,m=+a3.value||0;
+  var val=p*m;
+  aOut.innerHTML='Down payment: <b>'+money(p*d/100)+'</b><br>Position becomes: <b>'+money(val)+'</b><br>Gain before what you still owe: <b>'+money(val-p)+'</b><br><span style="color:var(--mute)">A multiple below 1 is a loss. Try 0.5 to see the other side.</span>';
+}
+function calcB(){
+  document.getElementById('calcB').innerHTML='<h3>How many years at the app\'s installment?</h3><div class="calc"><div><label>Position size ($)</label><input type="number" id="b1" value="100" min="1"></div><div><label>Monthly installment shown ($)</label><input type="number" id="b2" value="0.28" min="0.01" step="0.01"></div></div><div class="out" id="bOut"></div>';
+  ['b1','b2'].forEach(function(id){document.getElementById(id).oninput=runB});runB();
+}
+function runB(){
+  var p=+b1.value||0,i=+b2.value||0;
+  if(!i){bOut.textContent='Enter the monthly installment.';return}
+  var m=p/i;bOut.innerHTML='Months: <b>'+m.toFixed(0)+'</b><br>Years: <b>'+(m/12).toFixed(2)+'</b><br><span style="color:var(--mute)">Class check: 100 / 0.28 = 357 months = about 29.75 years. Paying early can make it much shorter.</span>';
+}
+function calcC(){
+  document.getElementById('calcC').innerHTML='<h3>Net rate: Earn minus loan</h3><div class="calc"><div><label>Loan rate (% a year)</label><input type="number" id="c1" value="18" step="0.1"></div><div><label>Earn rate (% a year)</label><input type="number" id="c2" value="26" step="0.1"></div><div><label>Amount financed ($)</label><input type="number" id="c3" value="1000" min="1"></div></div><div class="out" id="cOut"></div>';
+  ['c1','c2','c3'].forEach(function(id){document.getElementById(id).oninput=runC});runC();
+}
+function runC(){
+  var l=+c1.value||0,e=+c2.value||0,a=+c3.value||0,n=e-l;
+  cOut.innerHTML='Net rate: <b>'+n.toFixed(1)+'%</b><br>Yearly interest owed: <b>'+money(a*l/100)+'</b><br>Yearly earnings: <b>'+money(a*e/100)+'</b><br>Net per year: <b style="color:'+(n>=0?'var(--ok)':'var(--bad)')+'">'+money(a*n/100)+'</b><br><span style="color:var(--mute)">'+(n>=0?'Earnings cover the interest right now. The Earn rate can change.':'Earnings do not cover the interest at these rates. You would pay the gap yourself.')+'</span>';
+}
+</script>
+</body>
+</html>
