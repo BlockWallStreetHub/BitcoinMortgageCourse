@@ -77,6 +77,19 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
 </style>
 </head>
 <body>
+<!-- BWS ACCESS CODE GATE -->
+<style>#codeGate{position:fixed;inset:0;z-index:99999;background:#0a1628;display:flex;align-items:center;justify-content:center;padding:18px;font-family:Arial,Helvetica,sans-serif}#codeGate .box{max-width:420px;width:100%;background:#102240;border:1px solid #d4a935;border-radius:14px;padding:28px 24px;text-align:center;color:#f4efe0}#codeGate .brand{color:#d4a935;letter-spacing:3px;font-weight:bold;font-size:.8rem}#codeGate h2{margin:10px 0 6px;font-size:1.5rem}#codeGate p{margin:0 0 16px;font-size:.92rem;color:#b9c2d3;line-height:1.5}#codeGate input{width:100%;box-sizing:border-box;padding:13px;border-radius:8px;border:1px solid #3a4d73;background:#0a1628;color:#fff;font-size:1rem;text-align:center;letter-spacing:2px;text-transform:uppercase}#codeGate button{width:100%;margin-top:12px;padding:13px;border:0;border-radius:8px;background:#d4a935;color:#0a1628;font-weight:bold;font-size:1rem;cursor:pointer}#codeGate .err{color:#ff8a8a;font-size:.88rem;margin-top:10px;min-height:1.2em}</style>
+<div id="codeGate"><div class="box"><div class="brand">BLOCK WALL STREET</div><h2>The Bitcoin Mortgage Course</h2><p>Enter your access code to unlock the course. Your code gives you lifetime access.</p><form id="codeForm" autocomplete="off"><input id="codeInput" type="text" placeholder="ACCESS CODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="submit">Unlock Course</button></form><div class="err" id="codeErr"></div></div></div>
+<script>
+(function(){
+var H='d89ddbf7f7734ffcba7478a7b63d5a5b0df7b3b678f8e183cbbf07bc759228a0',K='bws_bmc_access';
+var g=document.getElementById('codeGate');document.documentElement.style.overflow='hidden';
+function open(){g.style.display='none';document.documentElement.style.overflow='';}
+try{if(localStorage.getItem(K)===H){open();}}catch(e){}
+async function sha(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}
+document.getElementById('codeForm').addEventListener('submit',async function(e){e.preventDefault();var v=document.getElementById('codeInput').value.trim().toUpperCase();var h=await sha(v);if(h===H){try{localStorage.setItem(K,H);}catch(x){}open();}else{document.getElementById('codeErr').textContent='That code is not correct. Please check it and try again.';}});
+})();
+</script>
 <header class="top">
   <button id="menuBtn" onclick="document.getElementById('side').classList.toggle('open')">MENU</button>
   <div class="brand">BLOCK WALL STREET</div>
